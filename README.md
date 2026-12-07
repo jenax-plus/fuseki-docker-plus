@@ -156,6 +156,7 @@ Release tag: `aksw/fuseki-plus:6.3.0-1`
 
 | Version   | Changes |
 |-----------|---------|
+| 6.3.0-1   | Upgrade to Jena 6.3.0 |
 | 6.2.0-3   | Added `init.d` startup hooks: the entrypoint runs `/fuseki/init.d/*.sh` as root before the privilege drop. The example now stages read-only config/resources instead of nested bind mounts (no more root-owned placeholder files or busybox init service) and pre-enables its plugins via `init.d`; `docker compose` reads `WANT_UID`/`WANT_GID` from `.env` (no `dc` wrapper). |
 | 6.2.0-2   | Adopted the base image's `WANT_UID`/`WANT_GID` privilege model: compose examples no longer set `user:`; the `plugins` CLI now chowns the data volume and drops to the target user via the base image's `run-as.sh` before running. |
 | 6.2.0-1   | Upgrade to jena 6.2.0. Fixed priority issue that caused `jena-exectracker` to not be able to track query executions for a `jena-proxy` dataset. |
