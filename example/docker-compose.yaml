@@ -1,6 +1,6 @@
 services:
   fuseki:
-    image: aksw/fuseki-plus:6.2.0-3
+    image: aksw/fuseki-plus:6.3.0-1
     environment:
       # UID:GID the server runs as; the base image's run-as.sh chowns /fuseki/run
       # to match on start. Do NOT also set `user:` - the chown phase needs root.

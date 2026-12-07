@@ -4,11 +4,11 @@ Customized Apache Jena Fuseki Docker Image with pre-installed plugins, a simple
 plugin manager for self-contained plugin JARs, and `init.d` startup hooks that
 run your own scripts (as root) before the Fuseki server launches.
 The plugin JARs bundled with the image must be enabled explicitly with a [one-liner](example).
-Otherwise, you just get a [Vanilla Fuseki Setup](https://github.com/AKSW/fuseki-docker-vanilla).
+Otherwise, you just get a [Vanilla Fuseki Setup](https://github.com/jenax-plus/fuseki-docker-vanilla).
 
 ## Features
 
-- Base: [aksw/fuseki-vanilla:6.2.0-2](https://github.com/AKSW/fuseki-docker-vanilla)
+- Base: [aksw/fuseki-vanilla:6.3.0-1](https://github.com/jenax-plus/fuseki-docker-vanilla)
 - Pre-installed plugins in `/fuseki/builtin-plugins/`:
   - [jena-exectracker](https://github.com/jenax-plus/jena-exectracker) (v0.7.2)
   - [graphql4sparql](https://github.com/jenax-plus/graphql4sparql) (v0.7.0)
@@ -119,12 +119,12 @@ The usage without compose is similar. Instead of the service name you need to sp
 
 List available plugins:
 ```bash
-docker run --rm --entrypoint plugins aksw/fuseki-plus:6.2.0-3 list
+docker run --rm --entrypoint plugins aksw/fuseki-plus:6.3.0-1 list
 ```
 
 Check plugin status:
 ```bash
-docker run --rm --entrypoint plugins aksw/fuseki-plus:6.2.0-3 status
+docker run --rm --entrypoint plugins aksw/fuseki-plus:6.3.0-1 status
 ```
 
 ## Directory Structure of a Container
@@ -150,9 +150,9 @@ Versions are defined in `build.vars` (the single source of truth):
 
 `make sync-version` propagates both into the Dockerfile, this README, `example/docker-compose.yaml`, and the tests.
 
-Current image version: **6.2.0-3** (vanilla 6.2.0-2)
+Current image version: **6.3.0-1** (vanilla 6.3.0-1)
 
-Release tag: `aksw/fuseki-plus:6.2.0-3`
+Release tag: `aksw/fuseki-plus:6.3.0-1`
 
 | Version   | Changes |
 |-----------|---------|

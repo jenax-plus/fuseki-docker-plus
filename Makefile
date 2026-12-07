@@ -8,6 +8,7 @@ SYNC_FILES := README.md example/docker-compose.yaml tests/docker-compose.yaml te
 .PHONY: sync-version build push
 
 .ONESHELL:
+.SHELLFLAGS := -ec # ONESHELL runs all recipe lines in one shell; without -e a failed docker build still exits 0
 help: ## Show these help instructions
 	@sed -rn 's/^([^: ]*)[^:]*:[^#]*## (.*)$$/"\1" "\2"/p' $(MAKEFILE_LIST) | xargs printf "make %-15s # %s\n"
 
