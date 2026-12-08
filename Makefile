@@ -25,7 +25,13 @@ sync-version: ## Sync versions in README.md, example/docker-compose.yaml, and te
 
 build: ## Build the docker image with versions derived from build.vars
 	@IMAGE="$(IMAGE_REPO):$(IMAGE_TAG)"
-	docker build --no-cache -t "$$IMAGE" .
+	docker build --no-cache \
+		--build-arg EXECTRACKER_VERSION=$(EXECTRACKER_VERSION) \
+		--build-arg GRAPHQL4SPARQL_VERSION=$(GRAPHQL4SPARQL_VERSION) \
+		--build-arg JENAX_VERSION=$(JENAX_VERSION) \
+		--build-arg JENA_PROXY_VERSION=$(JENA_PROXY_VERSION) \
+		--build-arg JENA_INFLIGHT_VERSION=$(JENA_INFLIGHT_VERSION) \
+		-t "$$IMAGE" .
 	@echo "Built: $$IMAGE" >&2
 
 push: ## Push a previously built image

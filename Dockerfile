@@ -15,19 +15,21 @@ RUN apt-get update && apt-get install -y --no-install-recommends curl gettext-ba
 # Create plugin directories
 RUN mkdir -p ${FUSEKI_BUILTIN_PLUGINS} /usr/local/bin
 
-# Download pre-bundled plugins (exectracker, graphql4sparql, jenax-arq-plugins, jenax-serviceenhancer)
-RUN curl -LJO --create-dirs --output-dir ${FUSEKI_BUILTIN_PLUGINS}/ \
-    "https://github.com/jenax-plus/jena-exectracker/releases/download/v0.7.2/jena-exectracker-fuseki-plugin-0.7.2.jar" && \
-    curl -LJO --create-dirs --output-dir ${FUSEKI_BUILTIN_PLUGINS}/ \
-    "https://github.com/jenax-plus/graphql4sparql/releases/download/v0.7.0/graphql4sparql-fuseki-plugin-0.7.1.jar" && \
-    curl -LJO --create-dirs --output-dir ${FUSEKI_BUILTIN_PLUGINS}/ \
-    "https://github.com/Scaseco/jenax/releases/download/v6.1.0-1/jenax-arq-plugins-bundle-6.1.0-1.jar" && \
-    curl -LJO --create-dirs --output-dir ${FUSEKI_BUILTIN_PLUGINS}/ \
-    "https://github.com/Scaseco/jenax/releases/download/v6.1.0-1/jenax-serviceenhancer-preview-plugin-6.1.0-1.jar" && \
-    curl -LJO --create-dirs --output-dir ${FUSEKI_BUILTIN_PLUGINS}/ \
-    "https://github.com/jenax-plus/jena-proxy/releases/download/v0.7.1/jena-proxy-fuseki-plugin-0.8.7.jar" && \
-    curl -LJO --create-dirs --output-dir ${FUSEKI_BUILTIN_PLUGINS}/ \
-    "https://github.com/jenax-plus/jena-inf-light/releases/download/v0.9.0-rc1/jena-inf-fuseki-plugin-0.9.0-rc1.jar"
+# Download pre-bundled plugins. Versions come from build.vars via the Makefile;
+# curl -f makes any HTTP error fail the build instead of saving an error page as a jar.
+ARG EXECTRACKER_VERSION
+ARG GRAPHQL4SPARQL_VERSION
+ARG JENAX_VERSION
+ARG JENA_PROXY_VERSION
+ARG JENA_INFLIGHT_VERSION
+
+RUN set -eu; cd ${FUSEKI_BUILTIN_PLUGINS}; \
+    curl -fLJO "https://github.com/jenax-plus/jena-exectracker/releases/download/v${EXECTRACKER_VERSION}/jena-exectracker-fuseki-plugin-${EXECTRACKER_VERSION}.jar" && \
+    curl -fLJO "https://github.com/jenax-plus/graphql4sparql/releases/download/v${GRAPHQL4SPARQL_VERSION}/graphql4sparql-fuseki-plugin-${GRAPHQL4SPARQL_VERSION}.jar" && \
+    curl -fLJO "https://github.com/Scaseco/jenax/releases/download/v${JENAX_VERSION}/jenax-arq-plugins-bundle-${JENAX_VERSION}.jar" && \
+    curl -fLJO "https://github.com/Scaseco/jenax/releases/download/v${JENAX_VERSION}/jenax-serviceenhancer-preview-plugin-${JENAX_VERSION}.jar" && \
+    curl -fLJO "https://github.com/jenax-plus/jena-proxy/releases/download/v${JENA_PROXY_VERSION}/jena-proxy-fuseki-plugin-${JENA_PROXY_VERSION}.jar" && \
+    curl -fLJO "https://github.com/jenax-plus/jena-inf-light/releases/download/v${JENA_INFLIGHT_VERSION}/jena-inf-fuseki-plugin-${JENA_INFLIGHT_VERSION}.jar"
 
 # Copy plugins CLI with executable permission.
 # Plugins CLI is thus available at /usr/local/bin/plugins
