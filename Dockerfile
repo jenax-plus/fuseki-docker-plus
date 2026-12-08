@@ -19,13 +19,13 @@ RUN mkdir -p ${FUSEKI_BUILTIN_PLUGINS} /usr/local/bin
 RUN curl -LJO --create-dirs --output-dir ${FUSEKI_BUILTIN_PLUGINS}/ \
     "https://github.com/jenax-plus/jena-exectracker/releases/download/v0.7.2/jena-exectracker-fuseki-plugin-0.7.2.jar" && \
     curl -LJO --create-dirs --output-dir ${FUSEKI_BUILTIN_PLUGINS}/ \
-    "https://github.com/jenax-plus/graphql4sparql/releases/download/v0.7.0/graphql4sparql-fuseki-plugin-0.7.0.jar" && \
+    "https://github.com/jenax-plus/graphql4sparql/releases/download/v0.7.0/graphql4sparql-fuseki-plugin-0.7.1.jar" && \
     curl -LJO --create-dirs --output-dir ${FUSEKI_BUILTIN_PLUGINS}/ \
     "https://github.com/Scaseco/jenax/releases/download/v6.1.0-1/jenax-arq-plugins-bundle-6.1.0-1.jar" && \
     curl -LJO --create-dirs --output-dir ${FUSEKI_BUILTIN_PLUGINS}/ \
     "https://github.com/Scaseco/jenax/releases/download/v6.1.0-1/jenax-serviceenhancer-preview-plugin-6.1.0-1.jar" && \
     curl -LJO --create-dirs --output-dir ${FUSEKI_BUILTIN_PLUGINS}/ \
-    "https://github.com/jenax-plus/jena-proxy/releases/download/v0.7.1/jena-proxy-fuseki-plugin-0.7.1.jar" && \
+    "https://github.com/jenax-plus/jena-proxy/releases/download/v0.7.1/jena-proxy-fuseki-plugin-0.8.7.jar" && \
     curl -LJO --create-dirs --output-dir ${FUSEKI_BUILTIN_PLUGINS}/ \
     "https://github.com/jenax-plus/jena-inf-light/releases/download/v0.9.0-rc1/jena-inf-fuseki-plugin-0.9.0-rc1.jar"
 

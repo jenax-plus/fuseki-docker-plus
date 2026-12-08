@@ -11,7 +11,7 @@ Otherwise, you just get a [Vanilla Fuseki Setup](https://github.com/jenax-plus/f
 - Base: [aksw/fuseki-vanilla:6.3.0-1](https://github.com/jenax-plus/fuseki-docker-vanilla)
 - Pre-installed plugins in `/fuseki/builtin-plugins/`:
   - [jena-exectracker](https://github.com/jenax-plus/jena-exectracker) (v0.7.2)
-  - [graphql4sparql](https://github.com/jenax-plus/graphql4sparql) (v0.7.0)
+  - [graphql4sparql](https://github.com/jenax-plus/graphql4sparql) (v0.7.1)
   - [jenax-arq-plugins](https://github.com/Scaseco/jenax) (v6.1.0-1)
   - [jenax-serviceenhancer](https://github.com/Scaseco/jenax) (v6.1.0-1)
   - [jena-proxy](https://github.com/jenax-plus/jena-proxy) (v0.7.1)
