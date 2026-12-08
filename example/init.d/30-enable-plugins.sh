@@ -13,8 +13,8 @@ set -eu
 
 plugins enable \
     jena-exectracker-fuseki-plugin-0.7.2.jar \
-    graphql4sparql-fuseki-plugin-0.7.0.jar \
+    graphql4sparql-fuseki-plugin-0.7.1.jar \
     jenax-arq-plugins-bundle-6.1.0-1.jar \
     jenax-serviceenhancer-preview-plugin-6.1.0-1.jar \
-    jena-proxy-fuseki-plugin-0.7.1.jar \
+    jena-proxy-fuseki-plugin-0.8.7.jar \
     jena-inf-fuseki-plugin-0.9.0-rc1.jar
