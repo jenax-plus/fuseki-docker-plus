@@ -1,5 +1,0 @@
-#!/usr/bin/env bash
-
-mkdir -p run/configuration
-PUID="$(id -u)" PGID="$(id -g)" DOCKER_GID="$(getent group docker | cut -d: -f3)" docker compose "$@"
-
