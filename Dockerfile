@@ -1,4 +1,4 @@
-FROM aksw/fuseki-vanilla:6.3.0-1
+FROM aksw/fuseki-vanilla:6.4.0-1
 
 # FUSEKI_HOME build arg is assumed to match that of the base image!
 ARG FUSEKI_HOME=/fuseki

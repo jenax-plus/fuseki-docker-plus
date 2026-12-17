@@ -8,7 +8,7 @@ Otherwise, you just get a [Vanilla Fuseki Setup](https://github.com/jenax-plus/f
 
 ## Features
 
-- Base: [aksw/fuseki-vanilla:6.3.0-1](https://github.com/jenax-plus/fuseki-docker-vanilla)
+- Base: [aksw/fuseki-vanilla:6.4.0-1](https://github.com/jenax-plus/fuseki-docker-vanilla)
 - Pre-installed plugins in `/fuseki/builtin-plugins/`:
   - [jena-exectracker](https://github.com/jenax-plus/jena-exectracker) (v0.7.2)
   - [graphql4sparql](https://github.com/jenax-plus/graphql4sparql) (v0.7.1)
@@ -119,12 +119,12 @@ The usage without compose is similar. Instead of the service name you need to sp
 
 List available plugins:
 ```bash
-docker run --rm --entrypoint plugins aksw/fuseki-plus:6.3.0-1 list
+docker run --rm --entrypoint plugins aksw/fuseki-plus:6.4.0-1 list
 ```
 
 Check plugin status:
 ```bash
-docker run --rm --entrypoint plugins aksw/fuseki-plus:6.3.0-1 status
+docker run --rm --entrypoint plugins aksw/fuseki-plus:6.4.0-1 status
 ```
 
 ## Directory Structure of a Container
@@ -150,9 +150,9 @@ Versions are defined in `build.vars` (the single source of truth):
 
 `make sync-version` propagates both into the Dockerfile, this README, `example/docker-compose.yaml`, and the tests.
 
-Current image version: **6.3.0-1** (vanilla 6.3.0-1)
+Current image version: **6.4.0-1** (vanilla 6.4.0-1)
 
-Release tag: `aksw/fuseki-plus:6.3.0-1`
+Release tag: `aksw/fuseki-plus:6.4.0-1`
 
 | Version   | Changes |
 |-----------|---------|
@@ -169,6 +169,8 @@ Release tag: `aksw/fuseki-plus:6.3.0-1`
 
 - Docker
 - [bats](https://github.com/bats-core/bats-core) and [bats-assert](https://github.com/bats-core/bats-assert) (install via `sudo apt install bats bats-assert`)
+
+Run the plugin tests with `make test` from the repository root. It reuses an existing local image if tagged `aksw/fuseki-plus:<IMAGE_TAG>` — run `make build` first after Dockerfile changes to ensure fresh sources are tested. Pass extra bats arguments via `BATS_ARGS`, e.g. `make test BATS_ARGS='--filter plugin'`.
 
 ## License
 

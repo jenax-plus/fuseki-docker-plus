@@ -5,7 +5,7 @@ include build.vars
 SYNC_FILES := README.md example/docker-compose.yaml tests/docker-compose.yaml tests/run-tests.sh
 
 .DEFAULT_GOAL := help
-.PHONY: sync-version build push
+.PHONY: sync-version build push test help
 
 .ONESHELL:
 .SHELLFLAGS := -ec # ONESHELL runs all recipe lines in one shell; without -e a failed docker build still exits 0
@@ -33,6 +33,11 @@ build: ## Build the docker image with versions derived from build.vars
 		--build-arg JENA_INFLIGHT_VERSION=$(JENA_INFLIGHT_VERSION) \
 		-t "$$IMAGE" .
 	@echo "Built: $$IMAGE" >&2
+
+# Note: IMAGE only affects which image run-tests.sh checks/builds; tests/docker-compose.yaml names its
+# own tag (kept in sync via SYNC_FILES / make sync-version), so overriding IMAGE alone can diverge.
+test: ## Run bats plugin tests against the built image (BATS_ARGS='--filter x' to filter; reuses an existing local image — run make build after Dockerfile changes)
+	@IMAGE="$(IMAGE_REPO):$(IMAGE_TAG)" tests/run-tests.sh $(if $(BATS_ARGS),$(BATS_ARGS))
 
 push: ## Push a previously built image
 	@IMAGE="$(IMAGE_REPO):$(IMAGE_TAG)"
